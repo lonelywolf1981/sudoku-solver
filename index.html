@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Судоку — решатель</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="color-scheme" content="light dark">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Решатель судоку</h1>
+        <p class="subtitle">Вставьте ключ (81 символ) или заполните таблицу вручную — затем нажмите «Решить».</p>
+      </div>
+      <div class="badge">
+        <span class="dot"></span>
+        <span>Локально • без зависимостей</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel board-panel">
+        <div class="board-top">
+          <div class="status" id="status">Готово</div>
+          <div class="actions">
+            <button class="btn" id="btnExample" title="Загрузить пример">Пример</button>
+            <button class="btn" id="btnClear" title="Очистить поле">Сброс</button>
+          </div>
+        </div>
+
+        <div class="board-wrap" aria-label="Сетка судоку 9 на 9">
+          <div class="board" id="board" role="grid" aria-rowcount="9" aria-colcount="9"></div>
+        </div>
+
+        <div class="board-bottom">
+          <button class="btn primary" id="btnSolve">Решить</button>
+          <button class="btn" id="btnValidate">Проверить</button>
+          <button class="btn" id="btnCopyKey" title="Скопировать текущее поле в виде ключа">Копировать ключ</button>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item"><span class="swatch given"></span> дано</div>
+          <div class="legend-item"><span class="swatch solved"></span> решено</div>
+          <div class="legend-item"><span class="swatch conflict"></span> конфликт</div>
+        </div>
+      </section>
+
+      <section class="panel side-panel">
+        <h2>Ключ</h2>
+        <p class="hint">
+          Формат: 81 символ. Допустимы цифры 1–9 и пустые клетки как <code>0</code> или <code>.</code>.
+          Пробелы/переводы строк можно вставлять — они будут проигнорированы.
+        </p>
+
+        <textarea id="keyInput" class="key" rows="6" placeholder="Например:
+53..7....
+6..195...
+.98....6.
+8...6...3
+4..8.3..1
+7...2...6
+.6....28.
+...419..5
+....8..79"></textarea>
+
+        <div class="stack">
+          <button class="btn" id="btnLoadKey">Загрузить ключ</button>
+          <button class="btn" id="btnLockGivens" aria-pressed="true" title="Фиксировать введённые цифры как «дано»">
+            Фиксировать «дано»: <span id="lockState">вкл</span>
+          </button>
+        </div>
+
+        <div class="tip">
+          <strong>Подсказки ввода</strong>
+          <ul>
+            <li>Клик по ячейке — ввод цифры 1–9.</li>
+            <li><kbd>Backspace</kbd>/<kbd>Delete</kbd> — очистить ячейку.</li>
+            <li>Стрелки — перемещение по полю.</li>
+          </ul>
+        </div>
+
+        <footer class="footer">
+          <span>© Локальный решатель • JS backtracking</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
